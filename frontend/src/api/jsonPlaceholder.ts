@@ -1,7 +1,9 @@
 import axios from "axios";
 import type { User, Post } from "../types";
 
-const api = axios.create({ baseURL: "https://jsonplaceholder.typicode.com" });
+const api = axios.create({
+  baseURL: "http://localhost:10001/api",
+});
 
 export const UsersApi = {
   list: async (): Promise<User[]> => (await api.get<User[]>("/users")).data,
